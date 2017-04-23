@@ -50,7 +50,7 @@ So how do you make a docker image? That's where we use something called a "Docke
 
 Clone and enter the django project
 
-git clone https://github.com/jamesaud/se1-group4/
+git clone https://github.com/Willmay/Summer-Project.git
 cd se1-group4/jmatcher
 3. Building the Images
 
