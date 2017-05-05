@@ -60,9 +60,9 @@ Okay, let's build are images. Remember, the images are stateless - they are just
 In the django project folder, do the following.
 
 This command creates the images we need: one for django and one for postgres. In production, we use the docker-compose.yml file in our project directory. In development, we use the dev.yml file - that's what the -f in the command below says to do.
-'''bash
+```
 docker-compose -f dev.yml build
-'''
+```
 The above step make take a while. Don't worry, after we build the images once, everything will be much faster.
 
 4. Running Our Project (creating and starting containers)
