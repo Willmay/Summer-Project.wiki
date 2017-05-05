@@ -15,7 +15,7 @@ Running Commands & Initialize a SuperUser
 
 Extra Commands
 
-1. Docker
+### 1. Docker
 
 Install docker for Mac (stable version) at: https://docs.docker.com/docker-for-mac/
 
@@ -46,14 +46,14 @@ Moreover, there is a feature in Docker called 'volumes'. It let's us mount a fol
 
 So how do you make a docker image? That's where we use something called a "Dockerfile". Dockerfile is simply the shell commands used to reach a machine state. When you build an image, you build from a Dockerfile (it runs the commands and saves the machine state in an image).
 
-2. Clone the Project
+### 2. Clone the Project
 
 Clone and enter the django project
 
 git clone https://github.com/Willmay/Summer-Project.git
 cd se1-group4/jmatcher
 
-3. Building the Images
+### 3. Building the Images
 
 Okay, let's build are images. Remember, the images are stateless - they are just a isolated machine states to create containers from.
 
@@ -65,7 +65,7 @@ docker-compose -f dev.yml build
 ```
 The above step make take a while. Don't worry, after we build the images once, everything will be much faster.
 
-4. Running Our Project (creating and starting containers)
+### 4. Running Our Project (creating and starting containers)
 
 Run the following command to start up our containers:
 ```
@@ -73,7 +73,7 @@ docker-compose -f dev.yml up
 ```
 After a lot of output, it should say that the development server is running on localhost:8000. Visit localhost:8000 and you should be good to go!
 
-5. Commands & Creating a Superuser
+### 5. Commands & Creating a Superuser
 
 Open up a new terminal tab as the current one is displaying output from our containers.
 
@@ -95,9 +95,9 @@ Finish the instructions outputted to finish creating it.
 
 You can now log in at localhost:8000/admin
 
-5. More Commands
+### 6. More Commands
 
-DB Migrations
+##### DB Migrations
 
 Any time you make a change to a model, you need to run 2 commands: 'python manage.py makemigrations' and 'python manage.py migrate'.
 
@@ -108,22 +108,25 @@ docker-compose -f dev.yml run django python manage.py migrate
 Django Interactive Shell
 ```
 Make sure you explicitly import to run any code (eg. 'from jmatcher.myapp.models import Job')
-
+```
 docker-compose -f dev.yml run django python manage.py shell
+```
 Even More Commands
 
-See Running containers
+##### See Running containers
 
 With your project running, run the command:
-
+```
 docker ps
+```
 You should see an output of all your running containers.
 
-Mailhog Container
+##### Mailhog Container
 
 The last column of the output you should see is 'name'. jmatcher_django_1 & jmatcher_postgres_1 make sense. What's this 'jmatcher_mailhog_1' container that's running? It's actually our mailserver we can use for development. When you sign up for an account from the signup page, the email is sent to this service in development instead of an actual email address. The output tells us it's available at port 8025. Let's visit it in our browser:
-
+```
 localhost:8025
+```
 Pretty neat!
 
 Jumping Inside Containers Let's take a look at the 'jmatcher_django_1' container. It's running on an Image called 'jmatcher_django' (2nd column). How do we know what that images machine state actually looks like? Well, our old friend the Dockerfile that was used to build it is in 'compose/django/Dockerfile-dev'. If you open it up, you'll see the exact commands we used to create the state.
@@ -131,21 +134,25 @@ Jumping Inside Containers Let's take a look at the 'jmatcher_django_1' container
 I mentioned containers are kind of like Virtual Machines. Let's jump inside our container and see what it looks like.
 
 Run:
-
+```
 docker exec -it jmatcher_django_1 /bin/bash
 -it: attach our terminal to the container (I think?) -/bin/bash: the command we run in the container
-
+```
 Hmm. Something just changed.
-
+```
 ls
+```
 It looks like we are in the same folder. Something is suspicious.
-
+```
 pwd
+```
 The path is different! That's because we are in the django docker container, which is Ubunbtu!
-
+```
 cd /
 ls
+```
 You should see the Ubuntu file system. That's pretty neat. You can make any changes you want without affect the host machine (except to the shared folder).
-
+```
 exit
+```
 Takes us back out.
