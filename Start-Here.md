@@ -68,8 +68,9 @@ The above step make take a while. Don't worry, after we build the images once, e
 4. Running Our Project (creating and starting containers)
 
 Run the following command to start up our containers:
-
+```
 docker-compose -f dev.yml up
+```
 After a lot of output, it should say that the development server is running on localhost:8000. Visit localhost:8000 and you should be good to go!
 
 5. Commands & Creating a Superuser
@@ -77,16 +78,19 @@ After a lot of output, it should say that the development server is running on l
 Open up a new terminal tab as the current one is displaying output from our containers.
 
 We can't log into the admin page at localhost:8000/admin without creating a superuser. Normally we would use the command:
-
+```
 python manage.py createsuperuser (not gonna work)
+```
 However, we aren't running in our local machine, we are running in a Docker Container! In order to run any any command inside the django container, you must pre-append the command with:
-
+```
 docker-compose -f dev.yml run django [command]
+```
 Confusing? A little. We are saying to run a command in the django container, as specified in our dev.yml file. You don't need to fully understand it; just make sure before any command you want to run with Django, you pre-append it with the above.
 
 So to create SuperUser, we do:
-
+```
 docker-compose -f dev.yml run django python manage.py createsuperuser
+```
 Finish the instructions outputted to finish creating it.
 
 You can now log in at localhost:8000/admin
@@ -98,11 +102,11 @@ DB Migrations
 Any time you make a change to a model, you need to run 2 commands: 'python manage.py makemigrations' and 'python manage.py migrate'.
 
 With Docker, we do:
-
+```
 docker-compose -f dev.yml run django python manage.py makemigrations
 docker-compose -f dev.yml run django python manage.py migrate
 Django Interactive Shell
-
+```
 Make sure you explicitly import to run any code (eg. 'from jmatcher.myapp.models import Job')
 
 docker-compose -f dev.yml run django python manage.py shell
