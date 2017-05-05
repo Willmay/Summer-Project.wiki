@@ -52,6 +52,7 @@ Clone and enter the django project
 
 git clone https://github.com/Willmay/Summer-Project.git
 cd se1-group4/jmatcher
+
 3. Building the Images
 
 Okay, let's build are images. Remember, the images are stateless - they are just a isolated machine states to create containers from.
