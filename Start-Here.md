@@ -105,8 +105,9 @@ With Docker, we do:
 ```
 docker-compose -f dev.yml run django python manage.py makemigrations
 docker-compose -f dev.yml run django python manage.py migrate
-Django Interactive Shell
 ```
+#### Django Interactive Shell
+
 Make sure you explicitly import to run any code (eg. 'from jmatcher.myapp.models import Job')
 ```
 docker-compose -f dev.yml run django python manage.py shell
